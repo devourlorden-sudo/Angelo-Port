@@ -1,0 +1,366 @@
+<!DOCTYPE>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Angelo Alipuyo Portfolio</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    body{
+      background:#eaf6ff;
+      color:white;
+    }
+    /* WELCOME SCREEN */
+    #welcome-screen{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:black;
+      color:white;
+      text-align:center;
+    }
+    #welcome-screen h1{
+      font-size:50px;
+      margin-bottom:20px;
+      color:#87ceeb;
+    }
+    #welcome-screen button{
+      padding:15px 30px;
+      border:none;
+      background:orange;
+      color:white;
+      font-size:18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    #welcome-screen button:hover{
+      background:#87ceeb;
+      color:black;
+    }
+    /* PORTFOLIO */
+    #portfolio{
+      display:none;
+    }
+    /* HEADER */
+    header{
+      background:black;
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+    }
+    /* PHOTO BORDER */
+    .photo-border{
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      border:6px solid orange;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:auto;
+      margin-bottom:20px;
+      overflow:hidden;
+      background:#87ceeb;
+    }
+    /* ROUND PHOTO */
+    .profile-photo{
+      width:200px;
+      height:200px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+    /* NAVIGATION */
+    nav{
+      margin-top:20px;
+    }
+    nav button{
+      padding:10px 15px;
+      margin:5px;
+      border:none;
+      background:#87ceeb;
+      color:black;
+      border-radius:5px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+    nav button:hover{
+      background:orange;
+      color:white;
+    }
+    /* RETURN BUTTON */
+    .return-btn{
+      margin-top:15px;
+      padding:10px 20px;
+      border:none;
+      background:orange;
+      color:white;
+      border-radius:5px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+    .return-btn:hover{
+      background:#87ceeb;
+      color:black;
+    }
+    /* MAIN */
+    main{
+      width:90%;
+      max-width:1000px;
+      margin:auto;
+      padding:30px 0;
+    }
+    /* SECTIONS */
+    section{
+      display:none;
+      background:black;
+      padding:25px;
+      margin-bottom:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+    /* ACTIVE SECTION */
+    .active{
+      display:block;
+    }
+    h2{
+      color:orange;
+      margin-bottom:15px;
+    }
+    /* SKILLS */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+      gap:10px;
+    }
+    .skill-box{
+      background:#87ceeb;
+      color:black;
+      padding:12px;
+      text-align:center;
+      border-radius:8px;
+      transition:0.3s;
+      font-weight:bold;
+    }
+    .skill-box:hover{
+      background:orange;
+      color:white;
+    }
+    /* BUTTON */
+    button{
+      padding:12px 20px;
+      border:none;
+      background:orange;
+      color:white;
+      border-radius:5px;
+      cursor:pointer;
+      margin-top:10px;
+      transition:0.3s;
+      font-weight:bold;
+    }
+    button:hover{
+      background:#87ceeb;
+      color:black;
+    }
+    /* MESSAGE BORDER */
+    #message-box{
+      margin-top:15px;
+      padding:15px;
+      border:3px solid orange;
+      border-radius:10px;
+      background:#87ceeb;
+      color:black;
+      display:none;
+      font-weight:bold;
+    }
+    /* TEXTAREA */
+    textarea{
+      width:100%;
+      padding:15px;
+      border-radius:10px;
+      border:2px solid orange;
+      resize:none;
+      margin-top:10px;
+      font-size:16px;
+      background:#87ceeb;
+      color:black;
+    }
+    /* ERROR */
+    #error{
+      color:orange;
+      margin-top:10px;
+      font-weight:bold;
+    }
+    footer{
+      background:black;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="welcome-screen">
+    <h1>Welcome to My Portfolio</h1>
+    <button onclick="enterPortfolio()">
+      Enter
+    </button>
+  </div>
+  <div id="portfolio">
+    <header>
+      <div class="photo-border">
+        <img src="gelo.png"
+        alt="My Photo"
+        class="profile-photo">
+      </div>
+      <h1>Angelo Alipuyo</h1>
+      <p>BTLED ICT — 2D</p>
+      <nav>
+        <button onclick="showSection('about')">
+          About
+        </button>
+        <button onclick="showSection('skills')">
+          Skills
+        </button>
+        <button onclick="showSection('education')">
+          Education
+        </button>
+        <button onclick="showSection('contact')">
+          Contact
+        </button>
+      </nav>
+      <button class="return-btn"
+      onclick="returnIntro()">
+        Return
+      </button>
+    </header>
+    <main>
+      <section id="about" class="active">
+        <h2>About Me</h2>
+        <p>
+        Yo! I’m Angelo, an ICT student with a passion for Drawing, Reading, and Watching Anime. I’m working to become the best hacker in the world and earn my spot as the top dog.
+        </p>
+        <button onclick="changeText()">
+          Click Me
+        </button>
+        <div id="message-box">
+          <p id="demo"></p>
+        </div>
+      </section>
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills" id="skills-container">
+        </div>
+      </section>
+      <section id="education">
+        <h2>Education</h2>
+        <p>2nd Year College Student</p>
+        <p>BTLED ICT - Programming</p>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <h3>Email:</h3>
+        <p>goodasgelo@gmail.com</p>
+        <h3>Facebook:</h3>
+        <p>Angelo Alipuyo</p>
+        <h3>Phone:</h3>
+        <p>09264204952</p> 
+        <textarea
+          id="message"
+          placeholder="Type your message here..."
+          rows="6"
+          onkeyup="checkText()">
+        </textarea>
+        <p id="error"></p>
+      </section>
+    </main>
+    <footer>
+      <p>Portfolio ni Angelo A.</p>
+    </footer>
+  </div>
+  <script>
+    // ENTER PORTFOLIO
+    function enterPortfolio(){
+      document.getElementById("welcome-screen")
+      .style.display = "none";
+      document.getElementById("portfolio")
+      .style.display = "block";
+    }
+    // RETURN TO INTRO
+    function returnIntro(){
+      document.getElementById("portfolio")
+      .style.display = "none";
+      document.getElementById("welcome-screen")
+            .style.display = "flex";
+    }
+    // ARRAY
+    const skills = [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Digital Drawing",
+      "Web Creation",
+      "Animation"
+    ];
+    // LOOP
+    const skillsContainer =
+      document.getElementById("skills-container");
+    skills.forEach(function(skill){
+      let div = document.createElement("div");
+      div.classList.add("skill-box");
+      div.textContent = skill;
+      skillsContainer.appendChild(div);
+    });
+    // SHOW SECTION
+    function showSection(sectionId){
+      let sections =
+        document.querySelectorAll("section");
+      sections.forEach(function(section){
+        section.classList.remove("active");
+      });
+      document.getElementById(sectionId)
+      .classList.add("active");
+    }
+    // CONDITIONAL LOGIC
+    function changeText(){
+      let text =
+        document.getElementById("demo");
+      let box =
+        document.getElementById("message-box");
+      if(text.innerHTML === ""){
+
+        text.innerHTML =
+        "Thank you for visiting my portfolio!";
+        box.style.display = "block";
+      }else{
+        text.innerHTML = "";
+        box.style.display = "none";
+      }
+    }
+    // TEXT LIMIT ERROR
+    function checkText(){
+      let message =
+        document.getElementById("message").value;
+      let error =
+        document.getElementById("error");
+      if(message.length > 20){
+        error.innerHTML =
+        "Error: Only 20 letters allowed!";
+      }else{
+        error.innerHTML = "";
+      }
+    }
+  </script>
+</body>
+</html>
